@@ -23,7 +23,7 @@ Python 3.11:
 python -m venv .venv
 .venv\Scripts\activate          # Linux / macOS: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest                # about one minute
+python -m pytest
 ```
 
 Keep the pinned pymoo version: other versions draw random numbers in a different order, so the same seed gives another
@@ -73,21 +73,20 @@ schedule = decoder.schedule(X, full=True)                   # start and finish t
 
 Run every command from this folder. `run` computes, `analyze` prints the tables and tests.
 
-| Experiment | Commands (`python -m experiments. ...`) | CPU time |
-|---|---|---|
-| Deadline satisfaction of the dispatching rules | `dispatching run`, `dispatching analyze` | short |
-| DSMA, NSGA-II, NSGA-III: 16 scenarios and two further ones | `optimizers run scenarios`, `optimizers analyze scenarios` | 33 h |
-| Scientific workflows | `optimizers run workflows`, `optimizers analyze workflows` | 6 h |
-| 60 and 100 applications | `optimizers run large`, `optimizers analyze large` | 13 h |
-| Convergence | `convergence run`, `convergence analyze` | 2 h |
-| Ablation | `ablation run`, `ablation analyze` | 14 h |
-| Published schedulers, fixed profiles | `literature run schedule`, `literature analyze schedule` | short |
-| Published schedulers inside NSGA-II | `literature run optimize`, `literature analyze optimize` | 8 h |
-| Run time of the decoder | `decode_time` | short |
+| Experiment | Commands (`python -m experiments. ...`) |
+|---|---|
+| Deadline satisfaction of the dispatching rules | `dispatching run`, `dispatching analyze` |
+| DSMA, NSGA-II, NSGA-III: 16 scenarios and two further ones | `optimizers run scenarios`, `optimizers analyze scenarios` |
+| Scientific workflows | `optimizers run workflows`, `optimizers analyze workflows` |
+| 60 and 100 applications | `optimizers run large`, `optimizers analyze large` |
+| Convergence | `convergence run`, `convergence analyze` |
+| Ablation | `ablation run`, `ablation analyze` |
+| Published schedulers, fixed profiles | `literature run schedule`, `literature analyze schedule` |
+| Published schedulers inside NSGA-II | `literature run optimize`, `literature analyze optimize` |
+| Run time of the decoder | `decode_time` |
 
-The CPU times are sums over all runs on a laptop; divide them by the number of processes. `WORKERS` sets that number
-(default: all CPUs but one), `RESULTS_DIR` the output folder (default: `results/`). An interrupted experiment continues
-where it stopped when the same command is started again. A part of an experiment can be selected, for example
+The environment variable `WORKERS` sets the number of processes (default: all CPUs but one), `RESULTS_DIR` the output
+folder (default: `results/`). An interrupted experiment continues where it stopped when the same command is started again. A part of an experiment can be selected, for example
 `python -m experiments.optimizers run scenarios centre A40`.
 
 Figures, once the experiments they need are finished:
