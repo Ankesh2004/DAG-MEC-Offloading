@@ -8,7 +8,7 @@ import math
 import random
 from dataclasses import dataclass
 
-from dagmec.equations import MEAN_GAIN, task_durations
+from dagmec.equations import NO_FADING_AMP, RAYLEIGH_SIGMA, task_durations
 
 SERVICES = ("A", "B", "C", "D", "E", "F", "G", "H")
 SERVICES_PER_SERVER = 3
@@ -26,7 +26,7 @@ class Task:
     load: float                                  # workload (CPU cycles)
     size: float                                  # input data (bits)
     feasible: list                               # [0] + ids of the servers that offer the service (0 = local)
-    H: float = MEAN_GAIN                         # fading coefficient of the transmission of this task
+    H: float = NO_FADING_AMP                     # fading amplitude, |H|^2 = MEAN_GAIN when fading is off
 
 
 @dataclass
@@ -85,10 +85,9 @@ def _random_system(n_servers, n_apps, n_tasks, rng):
         f_dev = rng.uniform(5e9, 10e9)
         deps = _random_dag(n_tasks, rng)
         apps.append(Application(tasks, deps, f_dev, KAPPA, _random_location(rng)))
-    scale = MEAN_GAIN / math.sqrt(math.pi / 2)   # Rayleigh scale that gives the mean MEAN_GAIN
     for app in apps:
         for task in app.tasks:
-            task.H = scale * math.sqrt(-2.0 * math.log(1.0 - rng.random()))
+            task.H = RAYLEIGH_SIGMA * math.sqrt(-2.0 * math.log(1.0 - rng.random()))
     return apps, servers
 
 
